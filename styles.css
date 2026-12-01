@@ -13,20 +13,19 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --navy: #0a1828;
-  --navy-deep: #07121f;
-  --navy-card: #102a3c;
+  /* Azul-marinho com destaque cobalto */
+  --navy: #081028;
+  --navy-deep: #050b1d;
+  --navy-card: #0e1a3d;
   --cream: #f1eee8;
-  --teal: #178582;
-  --teal-soft: #70bab3;
-  --gold: #bfa181;
-  --gold-soft: #d6bb9c;
-  --gold-deep: #86664a;
-  --muted: #a9b7c3;
+  --accent: #3355ff;
+  --accent-hover: #4a68ff;
+  --accent-soft: #8fa0ff;
+  --muted: #a3adc8;
   --line: rgba(241, 238, 232, 0.14);
-  --ink: #0a1828;
-  --ink-muted: #4c5a67;
-  --ink-line: rgba(10, 24, 40, 0.15);
+  --ink: #081028;
+  --ink-muted: #4a5470;
+  --ink-line: rgba(8, 16, 40, 0.15);
 
   --sans: Manrope, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --serif: Georgia, "Times New Roman", serif;
@@ -61,8 +60,8 @@ body {
   text-rendering: optimizeLegibility;
 }
 ::selection {
-  background: var(--gold);
-  color: var(--navy);
+  background: var(--accent);
+  color: var(--cream);
 }
 a {
   color: inherit;
@@ -163,7 +162,7 @@ button[hidden] {
   height: 7px;
   flex: 0 0 7px;
   border-radius: 50%;
-  background: var(--teal-soft);
+  background: var(--accent-soft);
 }
 .status-dot::after {
   content: "";
@@ -177,8 +176,8 @@ button[hidden] {
   position: fixed;
   left: 20px;
   top: -100px;
-  background: var(--gold);
-  color: var(--navy);
+  background: var(--accent);
+  color: var(--cream);
   padding: 16px;
   z-index: 100;
 }
@@ -260,7 +259,7 @@ details[open] > summary .plus::after,
   letter-spacing: -0.08em;
 }
 .brand-dot {
-  color: var(--gold);
+  color: var(--accent);
   display: inline-block;
   transition: transform 0.5s var(--ease);
 }
@@ -311,7 +310,7 @@ nav a.is-active::after,
 }
 .nav-number {
   font-size: 10px;
-  color: var(--gold);
+  color: var(--accent-soft);
   transform: translateY(-6px);
 }
 nav .nav-contact {
@@ -320,7 +319,7 @@ nav .nav-contact {
   align-items: center;
   gap: 10px;
   padding: 11px 20px;
-  border: 1px solid rgba(191, 161, 129, 0.55);
+  border: 1px solid rgba(143, 160, 255, 0.45);
   border-radius: 999px;
   transition:
     color 0.45s var(--ease),
@@ -334,14 +333,14 @@ nav .nav-contact::before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--gold);
+  background: var(--accent);
   border-radius: inherit;
   transform: translateY(101%);
   transition: transform 0.5s var(--ease);
 }
 nav .nav-contact:hover {
-  color: var(--navy);
-  border-color: var(--gold);
+  color: var(--cream);
+  border-color: var(--accent);
 }
 nav .nav-contact:hover::before {
   transform: translateY(0);
@@ -362,7 +361,7 @@ nav .nav-contact:hover .nav-arrow {
 }
 
 /* ---------- Hero ---------- */
-.hero {
+.hero-inner {
   display: flex;
   flex-direction: column;
   min-height: calc(100svh - var(--header-h));
@@ -387,7 +386,6 @@ nav .nav-contact:hover .nav-arrow {
 }
 .hero-title {
   position: relative;
-  z-index: 1;
   margin-left: -0.045em;
   font-size: clamp(64px, 9.8vw, 150px);
   font-weight: 400;
@@ -404,7 +402,7 @@ nav .nav-contact:hover .nav-arrow {
   display: inline-block;
 }
 .title-dot {
-  color: var(--gold);
+  color: var(--accent);
 }
 .hero-intro {
   display: flex;
@@ -414,7 +412,7 @@ nav .nav-contact:hover .nav-arrow {
 .intro-arrow {
   font-size: 36px;
   line-height: 1;
-  color: var(--gold);
+  color: var(--accent-soft);
 }
 .hero-intro p {
   font-size: 17px;
@@ -474,12 +472,13 @@ nav .nav-contact:hover .nav-arrow {
   transform: translateY(3px);
 }
 .button-dark {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--navy);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--cream);
 }
 .button-dark:hover {
   border-color: var(--cream);
+  color: var(--navy);
 }
 
 /* Cartão ilustrado */
@@ -491,7 +490,7 @@ nav .nav-contact:hover .nav-arrow {
   max-width: 420px;
   aspect-ratio: 0.91;
   padding: 20px;
-  background: var(--teal);
+  background: var(--accent);
   color: var(--cream);
   transform: rotate(3deg);
   box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6);
@@ -509,7 +508,7 @@ nav .nav-contact:hover .nav-arrow {
 }
 .art-top {
   padding-bottom: 15px;
-  border-bottom: 1px solid #5da8a4;
+  border-bottom: 1px solid rgba(241, 238, 232, 0.35);
 }
 .structure {
   width: 100%;
@@ -523,7 +522,7 @@ nav .nav-contact:hover .nav-arrow {
   margin-top: -5px;
 }
 .art-star {
-  color: var(--gold);
+  color: var(--cream);
   font-size: 36px;
   line-height: 1;
   animation: spin 18s linear infinite;
@@ -533,8 +532,8 @@ nav .nav-contact:hover .nav-arrow {
   bottom: 70px;
   left: -35px;
   padding: 12px 22px;
-  background: var(--gold);
-  color: var(--navy);
+  background: var(--navy);
+  color: var(--cream);
   font-size: 10px;
   line-height: 1.5;
   transform: rotate(-10deg);
@@ -559,7 +558,7 @@ nav .nav-contact:hover .nav-arrow {
   transition: color 0.3s;
 }
 .hero-footer a:hover {
-  color: var(--gold);
+  color: var(--accent-soft);
 }
 .hero-footer a span {
   display: inline-block;
@@ -639,8 +638,8 @@ h2 {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: var(--gold);
-  color: var(--navy);
+  background: var(--accent);
+  color: var(--cream);
   font-size: 24px;
   transition:
     transform 0.6s var(--ease),
@@ -735,7 +734,7 @@ summary::-webkit-details-marker {
   display: none;
 }
 summary:hover {
-  color: var(--gold-deep);
+  color: var(--accent);
 }
 .details-content {
   display: grid;
@@ -808,7 +807,7 @@ summary:hover {
 }
 .more-projects > a:hover {
   padding-inline: 16px;
-  color: var(--gold-deep);
+  color: var(--accent);
 }
 .experiment-number {
   font-size: 12px;
@@ -867,13 +866,13 @@ summary:hover {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
-  color: var(--gold);
+  color: var(--accent-soft);
 }
 .about-monogram i {
   position: absolute;
   right: -40px;
   top: 35px;
-  color: var(--teal-soft);
+  color: var(--accent);
   font-style: normal;
   font-size: 70px;
   letter-spacing: 0;
@@ -896,7 +895,7 @@ summary:hover {
   font-size: clamp(40px, 4.4vw, 66px);
 }
 .about-main .serif {
-  color: var(--gold);
+  color: var(--accent-soft);
 }
 .about-text {
   max-width: 560px;
@@ -931,14 +930,14 @@ summary:hover {
 }
 .knowledge-row p span {
   margin-inline: 8px;
-  color: var(--gold);
+  color: var(--accent-soft);
 }
 .education-item {
   padding-block: 28px;
 }
 .education-date {
   font-size: 11px;
-  color: var(--gold);
+  color: var(--accent-soft);
 }
 .education-item h3 {
   margin-block: 8px;
@@ -989,7 +988,7 @@ summary:hover {
   gap: 10px;
 }
 .contact-status .status-dot {
-  background: var(--gold);
+  background: var(--accent);
 }
 .contact-heading {
   display: flex;
@@ -1003,7 +1002,7 @@ summary:hover {
   line-height: 1.02;
 }
 .contact-heading .serif {
-  color: var(--gold);
+  color: var(--accent-soft);
 }
 .contact-arrow {
   display: grid;
@@ -1012,8 +1011,8 @@ summary:hover {
   height: 148px;
   flex: 0 0 148px;
   border-radius: 50%;
-  background: var(--gold);
-  color: var(--navy);
+  background: var(--accent);
+  color: var(--cream);
   font-size: 64px;
   transition:
     translate 0.7s var(--ease),
@@ -1024,7 +1023,7 @@ summary:hover {
   transition: transform 0.6s var(--ease);
 }
 .contact-arrow:hover {
-  background: var(--gold-soft);
+  background: var(--accent-hover);
 }
 .contact-arrow:hover span {
   transform: rotate(45deg);
@@ -1051,7 +1050,7 @@ summary:hover {
   align-items: center;
   gap: 18px;
   white-space: normal;
-  color: var(--gold);
+  color: var(--accent-soft);
   font-size: clamp(26px, 3.2vw, 46px);
   letter-spacing: -0.045em;
 }
@@ -1073,7 +1072,25 @@ summary:hover {
   transition: color 0.3s;
 }
 .site-footer a:hover {
-  color: var(--gold);
+  color: var(--accent-soft);
+}
+
+/* ---------- Rastro do cursor ---------- */
+.trail-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  visibility: hidden;
+  clip-path: circle(0 at 0 0);
+}
+/* Inverte as cores: escuro vira cobalto, claro vira azul-marinho */
+.trail-layer.is-active {
+  visibility: visible;
+  background: var(--accent);
+  mix-blend-mode: multiply;
+  -webkit-backdrop-filter: invert(1) grayscale(1) contrast(0.84) brightness(1.16);
+  backdrop-filter: invert(1) grayscale(1) contrast(0.84) brightness(1.16);
 }
 
 /* ---------- Cursor “Ver código” (só com mouse) ---------- */
@@ -1088,7 +1105,7 @@ summary:hover {
   height: 104px;
   margin: -52px 0 0 -52px;
   border-radius: 50%;
-  background: var(--navy);
+  background: var(--accent);
   color: var(--cream);
   font-size: 13px;
   pointer-events: none;
@@ -1137,6 +1154,13 @@ summary:hover {
 }
 .reveal-ready [data-reveal="image"] img {
   transform: scale(1.12);
+}
+/* Ao subir a página, entra por cima */
+.reveal-ready [data-reveal][data-from="top"] {
+  translate: 0 -40px;
+}
+.reveal-ready [data-reveal="image"][data-from="top"] {
+  clip-path: inset(0 0 22% 0);
 }
 .reveal-ready [data-reveal].is-visible {
   opacity: 1;
@@ -1224,7 +1248,7 @@ summary:hover {
   .section-pad {
     padding-block: 112px;
   }
-  .hero {
+  .hero-inner {
     min-height: 0;
   }
   .hero-main {
@@ -1341,7 +1365,7 @@ summary:hover {
   .site-header.menu-open::before {
     opacity: 1;
   }
-  .hero {
+  .hero-inner {
     padding-top: 28px;
   }
   .hero-eyebrow .eyebrow,
