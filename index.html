@@ -19,6 +19,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="assets/manrope-bold.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/anton-regular.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/arthur.webp" as="image" type="image/webp" />
   <script>
     document.documentElement.classList.add("js");
   </script>
@@ -27,7 +29,10 @@
 </head>
 
 <body>
+  <!-- Atalho para leitores de tela e teclado -->
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Cabeçalho -->
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#inicio" aria-label="Arthur Deocleciano, início">ad<span class="brand-dot">.</span><span
@@ -38,193 +43,123 @@
       <nav id="main-nav" aria-label="Navegação principal">
         <a href="#projetos">Projetos <span class="nav-number">01</span></a>
         <a href="#sobre">Sobre <span class="nav-number">02</span></a>
+        <a href="#formacao">Formação <span class="nav-number">03</span></a>
         <a class="nav-contact" href="#contato">Vamos conversar <span class="nav-arrow" aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
 
   <main id="conteudo">
+    <!-- Topo: apresentação com foto -->
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
+        <!-- Rótulos do topo -->
         <div class="hero-eyebrow" data-intro>
-          <span class="eyebrow">DESENVOLVEDOR BACK-END</span><span class="location">DUQUE DE CAXIAS, RJ · BRASIL<span
-              class="clock" hidden><span aria-hidden="true"> — </span><time id="local-time"></time> GMT-3</span></span>
+          <p class="hero-tag"><span>DESENVOLVEDOR BACK-END</span><br />JAVA · SPRING BOOT · SQL</p>
+          <span class="hero-status"><span class="status-dot"></span> EM BUSCA DE ESTÁGIO</span>
         </div>
-        <div class="hero-main">
-          <div class="hero-copy">
-            <h1 id="hero-title" class="hero-title">
-              <span class="line"><span>Arthur</span></span>
-              <span class="line"><span>Deocleciano<span class="title-dot">.</span></span></span>
-            </h1>
-            <div class="hero-intro" data-intro style="--intro-delay: 0.45s">
-              <span class="intro-arrow" aria-hidden="true">↳</span>
-              <p>
-                Entre a curiosidade e o código.<br />Construindo minha
-                trajetória na <strong>Engenharia de Software</strong><br class="desktop-break" />
-                um código de cada vez.
-              </p>
-            </div>
-            <a class="button button-dark" href="#projetos" data-intro data-magnetic="0.25"
-              style="--intro-delay: 0.6s"><span class="button-label">Explorar projetos</span>
+
+        <!-- Palavra gigante e foto centralizada -->
+        <div class="hero-visual">
+          <p class="hero-word" aria-hidden="true">PORTFÓLIO</p>
+          <figure class="hero-photo" data-intro style="--intro-delay: 0.3s">
+            <img src="assets/arthur.webp" alt="Foto de Arthur Deocleciano" width="900" height="1240"
+              fetchpriority="high" />
+          </figure>
+        </div>
+
+        <!-- Apresentação -->
+        <div class="hero-copy">
+          <p class="hero-hello" data-intro style="--intro-delay: 0.2s">Olá, eu sou</p>
+          <h1 id="hero-title" class="hero-title">
+            <span class="line"><span>Arthur</span></span>
+            <span class="line"><span>Deocleciano<span class="title-dot"></span></span></span>
+          </h1>
+          <p class="hero-role" data-intro style="--intro-delay: 0.45s">Desenvolvedor<br />back-end</p>
+          <p class="hero-intro" data-intro style="--intro-delay: 0.55s">
+            Estudo Engenharia de Software na FIAP e desenvolvo códigos com foco no back-end, <strong>Entre a
+              curiosidade e o código</strong>, um projeto de cada vez.
+          </p>
+          <div class="hero-actions" data-intro style="--intro-delay: 0.65s">
+            <a class="button button-dark" href="#projetos" data-magnetic="0.25"><span class="button-label">Ver
+                projetos</span>
               <span class="button-icon" aria-hidden="true">↓</span></a>
           </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="art-top">
-              <span>ESTUDO CONTÍNUO</span><span>AD—01</span>
-            </div>
-            <svg class="structure" viewBox="0 0 440 440" fill="none">
-              <defs>
-                <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
-                  <circle cx="1" cy="1" r="1" fill="#c2ccff" opacity=".45" />
-                </pattern>
-              </defs>
-              <rect width="440" height="440" fill="url(#grid)" />
-              <g class="structure-lines" stroke="#c2ccff" stroke-width="1">
-                <path d="M220 48 377 137 377 307 220 398 63 307 63 137Z" />
-                <path d="M63 137 220 227 377 137M220 227V398M220 48V227M63 307 220 218 377 307" />
-                <path
-                  d="m102 114 157 90v171M141 92l157 89v172M180 70l157 89v171M63 180l157 90 157-90M63 222l157 91 157-91M63 265l157 90 157-90"
-                  opacity=".5" />
-              </g>
-              <g class="core">
-                <path d="m220 128 82 47v94l-82 47-82-47v-94Z" fill="#dce2ff" />
-                <path d="m138 175 82 47 82-47M220 222v94" stroke="#081028" stroke-width="1.5" />
-                <path d="m220 128 82 47-82 47-82-47Z" fill="#ffffff" />
-                <text x="202" y="188" fill="#081028" font-size="30" font-family="monospace">
-                  { }
-                </text>
-              </g>
-              <g fill="#f1eee8">
-                <circle cx="220" cy="48" r="5" />
-                <circle cx="377" cy="307" r="5" />
-                <circle cx="63" cy="307" r="5" />
-              </g>
+          <!-- Localização e horário -->
+          <p class="location" data-intro style="--intro-delay: 0.75s">
+            <svg class="pin" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" />
+              <circle cx="12" cy="10" r="2.5" />
             </svg>
-            <div class="art-bottom">
-              <span>JAVA<br />ORIENTAÇÃO A OBJETOS</span><span class="art-star">✳</span>
-            </div>
-            <div class="art-sticker">
-              EM CONSTANTE<br /><strong>CONSTRUÇÃO ↗</strong>
-            </div>
-          </div>
+            <span>DUQUE DE CAXIAS, RJ · BRASIL<span class="clock" hidden><span aria-hidden="true"> — </span><time
+                  id="local-time"></time> GMT-3</span></span>
+          </p>
         </div>
-        <div class="hero-footer" data-intro style="--intro-delay: 0.75s">
-          <span>ENGENHARIA DE SOFTWARE <span class="muted">/ FIAP</span></span><a href="#projetos">CONHEÇA MEU TRABALHO
-            <span aria-hidden="true">↓</span></a><span class="hero-availability"><span class="status-dot"></span> EM
-            BUSCA DE ESTÁGIO</span>
+
+        <!-- Números de destaque -->
+        <div class="hero-side" data-intro style="--intro-delay: 0.6s">
+          <p class="hero-lead"><span class="lead-icon" aria-hidden="true">✳</span><span>Um projeto<br />de cada
+              vez.</span></p>
+          <ul class="hero-stats">
+            <li><strong>03</strong><span>PROJETOS<br />EM DESTAQUE</span></li>
+            <li><strong>130<small>h</small></strong><span>DE CURSOS<br />COMPLEMENTARES</span></li>
+            <li><strong>2030</strong><span>CONCLUSÃO<br />PREVISTA NA FIAP</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
+    <!-- Projetos -->
     <section class="projects section-pad" id="projetos" aria-labelledby="projects-title">
       <div class="wrap">
+        <!-- Título da seção -->
         <div class="section-heading">
           <div data-reveal>
             <p class="eyebrow">01 / DO ESTUDO À PRÁTICA</p>
-            <h2 id="projects-title">
-              Código em<br /><span class="serif">construção.</span>
-            </h2>
+            <h2 id="projects-title">Código em <span class="serif">construção.</span></h2>
           </div>
           <p class="section-description" data-reveal style="--delay: 0.1s">
-            Projetos pessoais e acadêmicos.<br />Cada um, uma oportunidade de
-            entender<br />melhor como as coisas funcionam.
+            Projetos pessoais e acadêmicos.<br />Cada um, uma oportunidade de entender<br />melhor como as coisas
+            funcionam.
           </p>
         </div>
 
-        <article class="project project-featured">
-          <a class="project-image" href="https://github.com/Arthurssx/Screen-Match" target="_blank"
-            rel="noopener noreferrer" aria-label="Ver código do Screen Match no GitHub (nova aba)" data-reveal="image"
-            data-cursor="Ver código"><img src="assets/screen-match.svg"
-              alt="Capa conceitual do Screen Match, estudo de orientação a objetos em Java" width="1200" height="760"
-              loading="lazy" /><span class="image-link" aria-hidden="true">↗</span></a>
-          <div class="project-body" data-reveal>
-            <div class="project-info">
+        <!-- Cards dos projetos -->
+        <div class="project-grid">
+          <!-- Projeto 01: Screen Match -->
+          <article class="project">
+            <a class="project-image" href="https://github.com/Arthurssx/Screen-Match" target="_blank"
+              rel="noopener noreferrer" aria-label="Ver código do Screen Match no GitHub (nova aba)" data-reveal="image"
+              data-cursor="Ver código"><img src="assets/screen-match.svg"
+                alt="Capa conceitual do Screen Match, estudo de orientação a objetos em Java" width="1200" height="760"
+                loading="lazy" /><span class="image-link" aria-hidden="true">↗</span></a>
+            <div class="project-body" data-reveal>
               <div class="project-name">
                 <span class="project-number">01</span>
                 <h3>Screen Match</h3>
               </div>
-              <div class="tags">
-                <span>Java</span><span>POO</span><span>Coleções</span>
-              </div>
-            </div>
-            <div class="project-description">
-              <p>
-                Filmes e séries como ponto de partida para modelar objetos,
-                organizar avaliações e calcular o tempo de uma maratona.
+              <div class="tags"><span>Java</span><span>POO</span><span>Coleções</span></div>
+              <p class="project-text">
+                Filmes e séries como ponto de partida para modelar objetos, organizar avaliações e calcular o tempo de
+                uma maratona.
               </p>
               <a class="text-link" href="https://github.com/Arthurssx/Screen-Match" target="_blank"
                 rel="noopener noreferrer">Ver código <span aria-hidden="true">↗</span></a>
-            </div>
-            <details class="project-details">
-              <summary>
-                Por dentro do projeto
-                <span class="plus" aria-hidden="true"></span>
-              </summary>
-              <div class="details-content">
-                <div>
-                  <h4>O que construí</h4>
-                  <p>
-                    Uma aplicação Java com modelos de filmes e séries,
-                    avaliações, recomendações e cálculo de tempo total de
-                    exibição. O projeto também trabalha com listas e ordenação
-                    de títulos.
-                  </p>
-                </div>
-                <div>
-                  <h4>O que pratiquei</h4>
-                  <p>
-                    Encapsulamento, herança, polimorfismo e interfaces, além
-                    de ArrayList, Comparable, Comparator e validação de dados.
-                  </p>
-                </div>
-              </div>
-            </details>
-          </div>
-        </article>
-
-        <div class="project-grid">
-          <article class="project">
-            <a class="project-image" href="https://github.com/Arthurssx/AudioVault" target="_blank"
-              rel="noopener noreferrer" aria-label="Ver código do AudioVault no GitHub (nova aba)" data-reveal="image"
-              data-cursor="Ver código"><img src="assets/audiovault.svg"
-                alt="Capa conceitual do AudioVault com um disco e formas sonoras" width="1200" height="760"
-                loading="lazy" /><span class="image-link" aria-hidden="true">↗</span></a>
-            <div class="project-body" data-reveal>
-              <div class="project-info">
-                <div class="project-name">
-                  <span class="project-number">02</span>
-                  <h3>AudioVault</h3>
-                </div>
-                <div class="tags"><span>Java</span><span>POO</span></div>
-              </div>
-              <div class="project-description">
-                <p>
-                  Uma biblioteca de músicas e podcasts para explorar
-                  reproduções, curtidas e classificação de áudios.
-                </p>
-                <a class="text-link" href="https://github.com/Arthurssx/AudioVault" target="_blank"
-                  rel="noopener noreferrer">Ver código <span aria-hidden="true">↗</span></a>
-              </div>
               <details class="project-details">
-                <summary>
-                  Por dentro do projeto
-                  <span class="plus" aria-hidden="true"></span>
-                </summary>
+                <summary>Por dentro do projeto <span class="plus" aria-hidden="true"></span></summary>
                 <div class="details-content">
                   <div>
                     <h4>O que construí</h4>
                     <p>
-                      Uma simulação em Java com músicas e podcasts, contagem
-                      de reproduções e curtidas e recomendações por regras de
-                      classificação.
+                      Uma aplicação Java com modelos de filmes e séries, avaliações, recomendações e cálculo de tempo
+                      total de exibição. O projeto também trabalha com listas e ordenação de títulos.
                     </p>
                   </div>
                   <div>
                     <h4>O que pratiquei</h4>
                     <p>
-                      Uma classe base Audio, especializações Musica e Podcast
-                      e sobrescrita de métodos. Cada tipo de áudio tem seu
-                      próprio critério de classificação.
+                      Encapsulamento, herança, polimorfismo e interfaces, além de ArrayList, Comparable, Comparator e
+                      validação de dados.
                     </p>
                   </div>
                 </div>
@@ -232,49 +167,79 @@
             </div>
           </article>
 
+          <!-- Projeto 02: AudioVault -->
           <article class="project">
-            <a class="project-image" href="https://github.com/Arthurssx/Calculadora" target="_blank"
-              rel="noopener noreferrer" aria-label="Ver código da Calculadora no GitHub (nova aba)" data-reveal="image"
-              data-cursor="Ver código" style="--delay: 0.12s"><img src="assets/calculadora.svg"
-                alt="Capa conceitual da Calculadora com símbolos matemáticos geométricos" width="1200" height="760"
-                loading="lazy" /><span class="image-link image-link--dark" aria-hidden="true">↗</span></a>
-            <div class="project-body" data-reveal style="--delay: 0.12s">
-              <div class="project-info">
-                <div class="project-name">
-                  <span class="project-number">03</span>
-                  <h3>Calculadora</h3>
-                </div>
-                <div class="tags">
-                  <span>JavaScript</span><span>Web</span>
-                </div>
+            <a class="project-image" href="https://github.com/Arthurssx/AudioVault" target="_blank"
+              rel="noopener noreferrer" aria-label="Ver código do AudioVault no GitHub (nova aba)" data-reveal="image"
+              data-cursor="Ver código" style="--delay: 0.08s"><img src="assets/audiovault.svg"
+                alt="Capa conceitual do AudioVault com um disco e formas sonoras" width="1200" height="760"
+                loading="lazy" /><span class="image-link" aria-hidden="true">↗</span></a>
+            <div class="project-body" data-reveal style="--delay: 0.08s">
+              <div class="project-name">
+                <span class="project-number">02</span>
+                <h3>AudioVault</h3>
               </div>
-              <div class="project-description">
-                <p>
-                  Quatro operações e uma interface direta. Um exercício de
-                  estrutura, estilo e interação no navegador.
-                </p>
-                <a class="text-link" href="https://github.com/Arthurssx/Calculadora" target="_blank"
-                  rel="noopener noreferrer">Ver código <span aria-hidden="true">↗</span></a>
-              </div>
+              <div class="tags"><span>Java</span><span>POO</span></div>
+              <p class="project-text">
+                Uma biblioteca de músicas e podcasts para explorar reproduções, curtidas e classificação de áudios.
+              </p>
+              <a class="text-link" href="https://github.com/Arthurssx/AudioVault" target="_blank"
+                rel="noopener noreferrer">Ver código <span aria-hidden="true">↗</span></a>
               <details class="project-details">
-                <summary>
-                  Por dentro do projeto
-                  <span class="plus" aria-hidden="true"></span>
-                </summary>
+                <summary>Por dentro do projeto <span class="plus" aria-hidden="true"></span></summary>
                 <div class="details-content">
                   <div>
                     <h4>O que construí</h4>
                     <p>
-                      Uma calculadora web com soma, subtração, multiplicação e
-                      divisão, incluindo tratamento para divisão por zero.
+                      Uma simulação em Java com músicas e podcasts, contagem de reproduções e curtidas e recomendações
+                      por regras de classificação.
                     </p>
                   </div>
                   <div>
                     <h4>O que pratiquei</h4>
                     <p>
-                      HTML, CSS Grid e JavaScript, conectando campos de
-                      entrada às operações e exibindo os resultados com
-                      manipulação do DOM.
+                      Uma classe base Audio, especializações Musica e Podcast e sobrescrita de métodos. Cada tipo de
+                      áudio tem seu próprio critério de classificação.
+                    </p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Projeto 03: Calculadora -->
+          <article class="project">
+            <a class="project-image" href="https://github.com/Arthurssx/Calculadora" target="_blank"
+              rel="noopener noreferrer" aria-label="Ver código da Calculadora no GitHub (nova aba)" data-reveal="image"
+              data-cursor="Ver código" style="--delay: 0.16s"><img src="assets/calculadora.svg"
+                alt="Capa conceitual da Calculadora com símbolos matemáticos geométricos" width="1200" height="760"
+                loading="lazy" /><span class="image-link image-link--dark" aria-hidden="true">↗</span></a>
+            <div class="project-body" data-reveal style="--delay: 0.16s">
+              <div class="project-name">
+                <span class="project-number">03</span>
+                <h3>Calculadora</h3>
+              </div>
+              <div class="tags"><span>JavaScript</span><span>Web</span></div>
+              <p class="project-text">
+                Quatro operações e uma interface direta. Um exercício de estrutura, estilo e interação no navegador.
+              </p>
+              <a class="text-link" href="https://github.com/Arthurssx/Calculadora" target="_blank"
+                rel="noopener noreferrer">Ver código <span aria-hidden="true">↗</span></a>
+              <details class="project-details">
+                <summary>Por dentro do projeto <span class="plus" aria-hidden="true"></span></summary>
+                <div class="details-content">
+                  <div>
+                    <h4>O que construí</h4>
+                    <p>
+                      Uma calculadora web com soma, subtração, multiplicação e divisão, incluindo tratamento para
+                      divisão por zero.
+                    </p>
+                  </div>
+                  <div>
+                    <h4>O que pratiquei</h4>
+                    <p>
+                      HTML, CSS Grid e JavaScript, conectando campos de entrada às operações e exibindo os resultados
+                      com manipulação do DOM.
                     </p>
                   </div>
                 </div>
@@ -283,6 +248,7 @@
           </article>
         </div>
 
+        <!-- Outros experimentos -->
         <div class="more-projects" data-reveal>
           <p class="eyebrow">OUTROS EXPERIMENTOS</p>
           <a href="https://github.com/Arthurssx/Desafios-da-Alura" target="_blank" rel="noopener noreferrer"><span
@@ -297,103 +263,274 @@
       </div>
     </section>
 
+    <!-- Tecnologias (faixa em movimento) -->
+    <section class="tech-strip" aria-labelledby="tech-title">
+      <div class="wrap tech-head">
+        <p class="eyebrow">FEITO COM</p>
+        <h2 id="tech-title" class="tech-title">As ferramentas do dia a dia.</h2>
+      </div>
+      <div class="marquee">
+        <ul class="marquee-track">
+          <li><span class="tech-icon" style="--icon: url('assets/tech/java.svg')"></span>Java</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/spring.svg')"></span>Spring Boot</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/sql.svg')"></span>SQL</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/python.svg')"></span>Python</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/html.svg')"></span>HTML</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/css.svg')"></span>CSS</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/javascript.svg')"></span>JavaScript</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/git.svg')"></span>Git</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/github.svg')"></span>GitHub</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/claude.svg')"></span>Claude</li>
+        </ul>
+        <!-- Cópia para o movimento contínuo -->
+        <ul class="marquee-track" aria-hidden="true">
+          <li><span class="tech-icon" style="--icon: url('assets/tech/java.svg')"></span>Java</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/spring.svg')"></span>Spring Boot</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/sql.svg')"></span>SQL</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/python.svg')"></span>Python</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/html.svg')"></span>HTML</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/css.svg')"></span>CSS</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/javascript.svg')"></span>JavaScript</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/git.svg')"></span>Git</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/github.svg')"></span>GitHub</li>
+          <li><span class="tech-icon" style="--icon: url('assets/tech/claude.svg')"></span>Claude</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Estudo de caso: Screen Match -->
+    <section class="case section-pad" id="caso" data-nav="projetos" aria-labelledby="case-title">
+      <div class="wrap case-grid">
+        <!-- Texto e etapas -->
+        <div class="case-copy" data-reveal>
+          <p class="eyebrow">EM DETALHE / SCREEN MATCH</p>
+          <h2 id="case-title">Do conceito <span class="serif">ao código.</span></h2>
+          <ol class="case-steps">
+            <li>
+              <span class="step-number">01</span>
+              <div>
+                <h3>Modelar</h3>
+                <p>Titulo é a classe base. Filme e Serie herdam o que é comum.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-number">02</span>
+              <div>
+                <h3>Calcular</h3>
+                <p>Cada tipo calcula a própria duração, e a calculadora soma qualquer título.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-number">03</span>
+              <div>
+                <h3>Ordenar</h3>
+                <p>Comparable ordena por nome; Comparator, por ano de lançamento.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-number">04</span>
+              <div>
+                <h3>Validar</h3>
+                <p>Notas e durações inválidas geram exceções.</p>
+              </div>
+            </li>
+          </ol>
+          <a class="text-link" href="https://github.com/Arthurssx/Screen-Match" target="_blank"
+            rel="noopener noreferrer">Ver o repositório <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <!-- Janela de código com abas (trechos reais do projeto) -->
+        <figure class="code-window" data-reveal style="--delay: 0.1s">
+          <div class="code-bar">
+            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="code-tabs" role="tablist" aria-label="Arquivos do Screen Match">
+              <button class="code-tab" type="button" role="tab" id="tab-titulo" aria-controls="code-titulo"
+                aria-selected="true">Titulo.java</button>
+              <button class="code-tab" type="button" role="tab" id="tab-filme" aria-controls="code-filme"
+                aria-selected="false" tabindex="-1">Filme.java</button>
+              <button class="code-tab" type="button" role="tab" id="tab-principal" aria-controls="code-principal"
+                aria-selected="false" tabindex="-1">PrincipalComListas.java</button>
+            </div>
+          </div>
+          <!-- Aba: Titulo.java -->
+          <pre class="code-panel" id="code-titulo" role="tabpanel" aria-labelledby="tab-titulo" tabindex="0"><code><i>3</i><span class="k">public class</span> <span class="t">Titulo</span> <span class="k">implements</span> <span class="t">Comparable</span>&lt;<span class="t">Titulo</span>&gt; {
+<i class="gap">⋮</i>
+<i>52</i>    <span class="k">public void</span> <span class="f">avalia</span>(<span class="k">double</span> nota) {
+<i>53</i>        <span class="k">if</span> (!<span class="t">Double</span>.<span class="f">isFinite</span>(nota) || nota &lt; <span class="m">0</span> || nota &gt; <span class="m">10</span> || nota % <span class="m">1</span> != <span class="m">0</span>) {
+<i>54</i>            <span class="k">throw new</span> <span class="t">IllegalArgumentException</span>(<span class="s">"A nota deve ser um número inteiro entre 0 e 10."</span>);
+<i>55</i>        }
+<i>56</i>        somaDasAvaliacoes += nota;
+<i>57</i>        totalDeAvaliacoes++;
+<i>58</i>    }
+<i>59</i>
+<i>60</i>    <span class="k">public double</span> <span class="f">pegaMedia</span>() {
+<i>61</i>        <span class="k">if</span> (totalDeAvaliacoes == <span class="m">0</span>) {
+<i>62</i>            <span class="k">throw new</span> <span class="t">IllegalStateException</span>(<span class="s">"Sem avaliações"</span>);
+<i>63</i>        }
+<i>64</i>        <span class="k">return</span> somaDasAvaliacoes / totalDeAvaliacoes;
+<i>65</i>    }
+<i class="gap">⋮</i>
+<i>74</i>    <span class="a">@Override</span>
+<i>75</i>    <span class="k">public int</span> <span class="f">compareTo</span>(<span class="t">Titulo</span> outroTitulo) {
+<i>76</i>        <span class="k">return this</span>.<span class="f">getNome</span>().<span class="f">compareTo</span>(outroTitulo.<span class="f">getNome</span>());
+<i>77</i>    }
+<i>78</i>}</code></pre>
+          <!-- Aba: Filme.java -->
+          <pre class="code-panel" id="code-filme" role="tabpanel" aria-labelledby="tab-filme" tabindex="0" hidden><code><i>5</i><span class="k">public class</span> <span class="t">Filme</span> <span class="k">extends</span> <span class="t">Titulo</span> <span class="k">implements</span> <span class="t">Classificavel</span> {
+<i class="gap">⋮</i>
+<i>20</i>    <span class="a">@Override</span>
+<i>21</i>    <span class="k">public int</span> <span class="f">getClassificacao</span>() {
+<i>22</i>        <span class="k">if</span> (<span class="f">getTotalDeAvaliacoes</span>() == <span class="m">0</span>) {
+<i>23</i>            <span class="k">return</span> -<span class="m">1</span>;
+<i>24</i>        }
+<i>25</i>        <span class="k">return</span> (<span class="k">int</span>) <span class="f">pegaMedia</span>() / <span class="m">2</span>;
+<i>26</i>    }</code></pre>
+          <!-- Aba: PrincipalComListas.java -->
+          <pre class="code-panel" id="code-principal" role="tabpanel" aria-labelledby="tab-principal" tabindex="0"
+            hidden><code><i>26</i><span class="k">for</span> (<span class="t">Titulo</span> item : lista) {
+<i>27</i>    <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"Nome: "</span> + item.<span class="f">getNome</span>());
+<i>28</i>    <span class="k">if</span> (item <span class="k">instanceof</span> <span class="t">Filme</span> filme &amp;&amp; filme.<span class="f">getClassificacao</span>() &gt; <span class="m">2</span>) {
+<i>29</i>        <span class="t">System</span>.out.<span class="f">println</span>(<span class="s">"Classificação: "</span> + filme.<span class="f">getClassificacao</span>());
+<i>30</i>    }
+<i>31</i>}
+<i class="gap">⋮</i>
+<i>42</i>lista.<span class="f">sort</span>(<span class="t">Comparator</span>.<span class="f">comparing</span>(<span class="t">Titulo</span>::<span class="f">getAnoDeLancamento</span>));</code></pre>
+          <figcaption>Trechos reais do repositório: validação com exceções, ordenação com Comparable e Comparator e
+            classificação por interface.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Sobre -->
     <section class="about section-pad" id="sobre" aria-labelledby="about-title">
       <div class="wrap about-grid">
-        <div class="about-side" data-reveal>
+        <!-- Texto -->
+        <div class="about-main" data-reveal>
           <p class="eyebrow">02 / UM POUCO SOBRE MIM</p>
-          <div class="about-monogram" aria-hidden="true">
-            a<span>d</span><i>✳</i>
-          </div>
-          <p class="small-caption">
-            <strong>Arthur Deocleciano</strong><br />Duque de Caxias, Rio de
-            Janeiro
-          </p>
-        </div>
-        <div class="about-main" data-reveal style="--delay: 0.1s">
-          <h2 id="about-title">
-            Estudante de<br /><span class="serif">Engenharia de Software.</span>
-          </h2>
+          <h2 id="about-title">Estudante de <span class="serif">Engenharia de Software</span></h2>
           <div class="about-text">
             <p>
-              Sou estudante de Engenharia de Software na FIAP e estou
-              construindo minha base em desenvolvimento back-end, com foco em
-              Java.
+              Me chamo Arthur, matriculado na FIAP e construo minha base em desenvolvimento back-end, com foco em Java.
             </p>
             <p>
-              Meu interesse está em criar sistemas bem estruturados e resolver
-              problemas por meio da programação. Entre a graduação, os cursos
-              e os projetos pessoais, transformo o que aprendo em código para
-              testar, revisar e melhorar.
+              Meu interesse pela programação começou quando um dia eu comecei a refletir sobre pelo oque o mundo é
+              regido, e percebi que tudo é regido por códigos
+              e que apesar de termos nossas vidas apoiadas em códigos, a maioria das pessoas não sabem como eles
+              funcionam e nem ligam pra isso.
             </p>
             <p>
-              Busco uma oportunidade de estágio para colocar esses
-              conhecimentos em prática e aprender com uma equipe.
+              Curioso por natureza, decidi explorar os bastidores da tecnologia e construir o back-end que faz o mundo
+              girar.
             </p>
           </div>
         </div>
-        <div class="knowledge" data-reveal>
-          <p class="eyebrow">MINHA CAIXA DE FERRAMENTAS</p>
+
+        <!-- Tecnologias principais -->
+        <div class="knowledge" data-reveal style="--delay: 0.1s">
+          <p class="eyebrow">MINHAS TECNOLOGIAS PRINCIPAIS</p>
           <div class="knowledge-row">
             <h3>Back-end</h3>
-            <p>
-              Java <span>/</span> Python <span>/</span> SQL
-              <span>/</span> Spring Boot
-            </p>
+            <ul class="chips">
+              <li><span class="tech-icon" style="--icon: url('assets/tech/java.svg')"></span>Java</li>
+              <li><span class="tech-icon" style="--icon: url('assets/tech/spring.svg')"></span>Spring Boot</li>
+              <li><span class="tech-icon" style="--icon: url('assets/tech/sql.svg')"></span>SQL</li>
+              <li><span class="tech-icon" style="--icon: url('assets/tech/python.svg')"></span>Python</li>
+            </ul>
           </div>
-
           <div class="knowledge-row">
             <h3>Front-end</h3>
-            <p>HTML <span>/</span> CSS <span>/</span> JavaScript</p>
+            <ul class="chips">
+              <li><span class="tech-icon" style="--icon: url('assets/tech/html.svg')"></span>HTML</li>
+              <li><span class="tech-icon" style="--icon: url('assets/tech/css.svg')"></span>CSS</li>
+              <li><span class="tech-icon" style="--icon: url('assets/tech/javascript.svg')"></span>JavaScript</li>
+            </ul>
+          </div>
+          <div class="knowledge-row">
+            <h3>Ferramentas</h3>
+            <ul class="chips">
+              <li><span class="tech-icon" style="--icon: url('assets/tech/git.svg')"></span>Git</li>
+              <li><span class="tech-icon" style="--icon: url('assets/tech/github.svg')"></span>GitHub</li>
+              <li><span class="tech-icon" style="--icon: url('assets/tech/claude.svg')"></span>Claude</li>
+            </ul>
           </div>
           <div class="knowledge-row">
             <h3>Inglês intermediário</h3>
             <p>Leitura e escrita</p>
           </div>
         </div>
-        <div class="education" data-reveal style="--delay: 0.1s">
-          <p class="eyebrow">FORMAÇÃO & APRENDIZADO</p>
-          <div class="education-item">
-            <span class="education-date">EM ANDAMENTO</span>
-            <h3>Engenharia de Software</h3>
-            <p>FIAP · Bacharelado</p>
-            <p class="muted">Conclusão prevista em agosto de 2030</p>
+      </div>
+    </section>
+
+    <!-- Formação -->
+    <section class="education section-pad" id="formacao" aria-labelledby="education-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div data-reveal>
+            <p class="eyebrow">03 / FORMAÇÃO & APRENDIZADO</p>
+            <h2 id="education-title">Sempre <span class="serif">aprendendo.</span></h2>
           </div>
-          <div class="course">
-            <div>
-              <h3>Java · Orientação a Objetos</h3>
-              <p>Alura</p>
-            </div>
-            <span>10 h</span>
-          </div>
-          <div class="course">
-            <div>
-              <h3>AI & Machine Learning</h3>
-              <p>FIAP</p>
-            </div>
-            <span>80 h</span>
-          </div>
-          <div class="course">
-            <div>
-              <h3>Design Thinking · Process</h3>
-              <p>FIAP</p>
-            </div>
-            <span>40 h</span>
-          </div>
+        </div>
+
+        <div class="education-grid">
+          <!-- Linha do tempo -->
+          <ol class="timeline" data-reveal>
+            <li class="timeline-item is-current">
+              <span class="timeline-status">EM ANDAMENTO</span>
+              <div>
+                <h3>Engenharia de Software</h3>
+                <p>FIAP · Bacharelado</p>
+              </div>
+              <span class="timeline-meta">Conclusão prevista<br />em agosto de 2030</span>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-status">CONCLUÍDO</span>
+              <div>
+                <h3>Java · Orientação a Objetos</h3>
+                <p>Alura</p>
+              </div>
+              <span class="timeline-meta">10 h</span>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-status">CONCLUÍDO</span>
+              <div>
+                <h3>AI & Machine Learning</h3>
+                <p>FIAP</p>
+              </div>
+              <span class="timeline-meta">80 h</span>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-status">CONCLUÍDO</span>
+              <div>
+                <h3>Design Thinking · Process</h3>
+                <p>FIAP</p>
+              </div>
+              <span class="timeline-meta">40 h</span>
+            </li>
+          </ol>
+
+          <!-- Resumo em números -->
+          <aside class="education-card" data-reveal style="--delay: 0.1s">
+            <p class="eyebrow">EM NÚMEROS</p>
+            <p class="big-stat">130<span>h</span></p>
+            <p class="big-stat-label">de cursos complementares, além da graduação.</p>
+            <ul class="card-list">
+              <li><span>Graduação</span><strong>Engenharia de Software</strong></li>
+              <li><span>Idioma</span><strong>Inglês intermediário</strong></li>
+            </ul>
+          </aside>
         </div>
       </div>
     </section>
 
+    <!-- Contato -->
     <section class="contact section-pad" id="contato" aria-labelledby="contact-title">
       <div class="wrap">
         <div class="contact-top">
-          <p class="eyebrow">03 / O PRÓXIMO PASSO</p>
-          <span class="contact-status"><span class="status-dot"></span> ABERTO A OPORTUNIDADES DE
-            ESTÁGIO</span>
+          <p class="eyebrow">04 / O PRÓXIMO PASSO</p>
+          <span class="contact-status"><span class="status-dot"></span> ABERTO A OPORTUNIDADES DE ESTÁGIO</span>
         </div>
         <div class="contact-heading" data-reveal>
-          <h2 id="contact-title">
-            Vamos construir<br /><span class="serif">algo juntos?</span>
-          </h2>
+          <h2 id="contact-title">Vamos construir<br /><span class="serif">algo juntos?</span></h2>
           <a class="contact-arrow" href="https://www.linkedin.com/in/arthur-deocleciano" target="_blank"
             rel="noopener noreferrer" aria-label="Conversar com Arthur pelo LinkedIn (nova aba)"
             data-magnetic="0.35"><span aria-hidden="true">↗</span></a>
@@ -401,12 +538,13 @@
         <div class="contact-bottom" data-reveal style="--delay: 0.1s">
           <div class="socials">
             <a class="linkedin-primary" href="https://www.linkedin.com/in/arthur-deocleciano" target="_blank"
-              rel="noopener noreferrer">Vamos conversar no LinkedIn
-              <span aria-hidden="true">↗</span></a>
+              rel="noopener noreferrer">Vamos conversar no LinkedIn <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/Arthurssx" target="_blank" rel="noopener noreferrer">GitHub <span
                 aria-hidden="true">↗</span></a>
           </div>
         </div>
+
+        <!-- Rodapé -->
         <footer class="site-footer">
           <span>© <span id="year">2026</span> Arthur Deocleciano</span><span>FEITO COM CURIOSIDADE & CÓDIGO</span><a
             href="#inicio">Voltar ao topo ↑</a>

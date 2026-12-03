@@ -82,8 +82,10 @@ if ("IntersectionObserver" in window) {
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
+        // data-nav liga seções sem link próprio (ex.: estudo de caso) ao item do menu
+        const target = entry.target.dataset.nav || entry.target.id;
         navLinks.forEach((link) => {
-          const active = link.hash === `#${entry.target.id}`;
+          const active = link.hash === `#${target}`;
           link.classList.toggle("is-active", active);
           if (active) link.setAttribute("aria-current", "true");
           else link.removeAttribute("aria-current");
@@ -243,26 +245,19 @@ if (finePointer.matches && motionAllowed) {
   document.body.append(layer);
 
   const TRAIL_LIFE = 650; // duração do rastro (ms)
-  const SAMPLE_STEP = 4; // distância entre amostras (px)
+  const SAMPLE_STEP = 5; // distância entre amostras (px)
+  const FULL_SPEED = 1.6; // velocidade da grossura máxima (px/ms)
   const points = [];
   let pointer = null;
   let head = null;
+  let speed = 0;
+  let lastFrame = 0;
   let trailFrame = null;
 
   const fmt = (n) => n.toFixed(1);
-  const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
-  const direction = (a, b) => {
-    const dx = b.x - a.x;
-    const dy = b.y - a.y;
-    const length = Math.hypot(dx, dy) || 1;
-    return { x: dx / length, y: dy / length };
-  };
-  // Sentido do arco entre dois pontos
-  const sweep = (center, from, to) =>
-    (from.x - center.x) * (to.y - center.y) - (from.y - center.y) * (to.x - center.x) > 0 ? 1 : 0;
-  const arc = (radius, to, flag) => `A${fmt(radius)} ${fmt(radius)} 0 0 ${flag} ${fmt(to.x)} ${fmt(to.y)}`;
-  const circle = (x, y, r, flag) =>
-    `M${fmt(x - r)} ${fmt(y)}a${fmt(r)} ${fmt(r)} 0 1 ${flag} ${fmt(2 * r)} 0a${fmt(r)} ${fmt(r)} 0 1 ${flag} ${fmt(-2 * r)} 0`;
+  // Círculo no mesmo sentido das cápsulas
+  const circle = (x, y, r) =>
+    `M${fmt(x - r)} ${fmt(y)}a${fmt(r)} ${fmt(r)} 0 1 0 ${fmt(2 * r)} 0a${fmt(r)} ${fmt(r)} 0 1 0 ${fmt(-2 * r)} 0`;
 
   // Reamostra a linha em passos iguais
   const resample = (source) => {
@@ -286,104 +281,81 @@ if (finePointer.matches && motionAllowed) {
     return output;
   };
 
-  // Suaviza a linha central
+  // Suaviza a linha central e a grossura
   const smooth = (line) =>
     line.map((p, i) => {
       if (i === 0 || i === line.length - 1) return p;
       const a = line[i - 1];
       const c = line[i + 1];
-      return { x: (a.x + 2 * p.x + c.x) / 4, y: (a.y + 2 * p.y + c.y) / 4, r: p.r };
+      return { x: (a.x + 2 * p.x + c.x) / 4, y: (a.y + 2 * p.y + c.y) / 4, r: (a.r + 2 * p.r + c.r) / 4 };
     });
 
-  // Monta o contorno do rastro
+  // Cápsula entre dois círculos vizinhos (tangentes externas + arcos)
+  const capsule = (a, b) => {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const dist = Math.hypot(dx, dy);
+    // Um círculo dentro do outro: fica só o maior
+    if (dist <= Math.abs(a.r - b.r)) {
+      const big = a.r > b.r ? a : b;
+      return circle(big.x, big.y, big.r);
+    }
+    const ux = dx / dist;
+    const uy = dy / dist;
+    const cos = (a.r - b.r) / dist;
+    const sin = Math.sqrt(1 - cos * cos);
+    const n1 = { x: ux * cos - uy * sin, y: uy * cos + ux * sin };
+    const n2 = { x: ux * cos + uy * sin, y: uy * cos - ux * sin };
+    const a1 = `${fmt(a.x + n1.x * a.r)} ${fmt(a.y + n1.y * a.r)}`;
+    const b1 = `${fmt(b.x + n1.x * b.r)} ${fmt(b.y + n1.y * b.r)}`;
+    const b2 = `${fmt(b.x + n2.x * b.r)} ${fmt(b.y + n2.y * b.r)}`;
+    const a2 = `${fmt(a.x + n2.x * a.r)} ${fmt(a.y + n2.y * a.r)}`;
+    const bigB = b.r > a.r ? 1 : 0;
+    return `M${a1}L${b1}A${fmt(b.r)} ${fmt(b.r)} 0 ${bigB} 0 ${b2}L${a2}A${fmt(a.r)} ${fmt(a.r)} 0 ${1 - bigB} 0 ${a1}Z`;
+  };
+
+  // Monta o rastro: todas as formas no mesmo sentido se somam sem buracos
   const trailPath = (source) => {
-    if (!source.length) return "";
-    const tip = source[source.length - 1];
-    if (source.length === 1) return circle(tip.x, tip.y, tip.r, 1);
-
+    if (source.length === 1) return circle(source[0].x, source[0].y, source[0].r);
     const line = smooth(smooth(resample(source)));
-    const n = line.length;
-    if (n < 2) return circle(tip.x, tip.y, tip.r, 1);
-
-    // Bordas esquerda e direita, considerando a variação do raio
-    const left = [];
-    const right = [];
-    for (let i = 0; i < n; i++) {
-      const a = line[Math.max(0, i - 1)];
-      const b = line[Math.min(n - 1, i + 1)];
-      const t = direction(a, b);
-      const span = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-      const slope = Math.max(-0.95, Math.min(0.95, (b.r - a.r) / span));
-      const side = Math.sqrt(1 - slope * slope);
-      const p = line[i];
-      const bx = p.x - t.x * slope * p.r;
-      const by = p.y - t.y * slope * p.r;
-      left.push({ x: bx - t.y * side * p.r, y: by + t.x * side * p.r });
-      right.push({ x: bx + t.y * side * p.r, y: by - t.x * side * p.r });
-    }
-
-    // Curvas pelos pontos médios, sem quinas
-    const edge = (side) => {
-      let d = "";
-      for (let i = 1; i < side.length - 1; i++) {
-        const m = mid(side[i], side[i + 1]);
-        d += `Q${fmt(side[i].x)} ${fmt(side[i].y)} ${fmt(m.x)} ${fmt(m.y)}`;
-      }
-      const last = side[side.length - 1];
-      return `${d}L${fmt(last.x)} ${fmt(last.y)}`;
-    };
-
-    const front = line[n - 1];
-    const back = line[0];
-    const headDir = direction(line[n - 2], front);
-    const tailDir = direction(line[1], back);
-    const nose = { x: front.x + headDir.x * front.r, y: front.y + headDir.y * front.r };
-    const tail = { x: back.x + tailDir.x * back.r, y: back.y + tailDir.y * back.r };
-    const rightBack = right.slice().reverse();
-
-    let d = `M${fmt(left[0].x)} ${fmt(left[0].y)}${edge(left)}`;
-    d += arc(front.r, nose, sweep(front, left[n - 1], nose));
-    d += arc(front.r, right[n - 1], sweep(front, nose, right[n - 1]));
-    d += edge(rightBack);
-    if (back.r > 0.5) {
-      d += arc(back.r, tail, sweep(back, right[0], tail));
-      d += arc(back.r, left[0], sweep(back, tail, left[0]));
-    }
-    d += "Z";
-
-    // Preenche dobras de curvas fechadas sem tocar a borda
-    let area = 0;
-    const outline = left.concat(rightBack);
-    for (let i = 0; i < outline.length; i++) {
-      const a = outline[i];
-      const b = outline[(i + 1) % outline.length];
-      area += a.x * b.y - b.x * a.y;
-    }
-    const flag = area > 0 ? 1 : 0;
-    for (let i = 0; i < n; i += 3) {
-      if (line[i].r > 2) d += circle(line[i].x, line[i].y, line[i].r * 0.9, flag);
-    }
+    let d = "";
+    for (let i = 1; i < line.length; i++) d += capsule(line[i - 1], line[i]);
     return d;
   };
 
   const drawTrail = (now) => {
+    const dt = Math.min(64, Math.max(1, now - lastFrame));
+    lastFrame = now;
+    const maxRadius = Math.min(58, Math.max(32, window.innerWidth * 0.034));
+
     if (pointer && head) {
       // Ponta segue o mouse com atraso (efeito elástico)
-      head.x += (pointer.x - head.x) * 0.22;
-      head.y += (pointer.y - head.y) * 0.22;
+      const moveX = (pointer.x - head.x) * 0.22;
+      const moveY = (pointer.y - head.y) * 0.22;
+      head.x += moveX;
+      head.y += moveY;
+      // Grossura pela velocidade: devagar = fino, rápido = grosso
+      speed += (Math.hypot(moveX, moveY) / dt - speed) * 0.2;
       const last = points[points.length - 1];
       if (!last || Math.hypot(head.x - last.x, head.y - last.y) > 1) {
-        points.push({ x: head.x, y: head.y, t: now });
+        const size = Math.pow(Math.min(1, speed / FULL_SPEED), 0.8);
+        points.push({ x: head.x, y: head.y, t: now, r: maxRadius * size });
       }
     }
     while (points.length && now - points[0].t > TRAIL_LIFE) points.shift();
 
-    // Raio: grosso na ponta, fino na cauda
-    const maxRadius = Math.min(58, Math.max(32, window.innerWidth * 0.034));
-    const live = points
-      .map((p) => ({ x: p.x, y: p.y, r: maxRadius * Math.pow(Math.max(0, 1 - (now - p.t) / TRAIL_LIFE), 0.75) }))
-      .filter((p) => p.r > 0.4);
-    const path = trailPath(live);
+    // A camada começa abaixo do cabeçalho, então o rastro não passa por ele
+    const top = Math.max(0, header.getBoundingClientRect().bottom);
+    layer.style.top = `${top}px`;
+
+    // Afina com o tempo; trechos parados viram partes separadas
+    const runs = [[]];
+    points.forEach((p) => {
+      const r = p.r * Math.pow(Math.max(0, 1 - (now - p.t) / TRAIL_LIFE), 0.75);
+      if (r > 0.4) runs[runs.length - 1].push({ x: p.x, y: p.y - top, r });
+      else if (runs[runs.length - 1].length) runs.push([]);
+    });
+    const path = runs.filter((run) => run.length).map(trailPath).join("");
 
     // Filtro só fica ativo enquanto há rastro
     layer.classList.toggle("is-active", Boolean(path));
@@ -411,8 +383,33 @@ if (finePointer.matches && motionAllowed) {
     if (!event.relatedTarget) {
       pointer = null;
       head = null;
+      speed = 0;
     }
   });
 }
+
+/* ---------- Abas da janela de código ---------- */
+const codeTabs = [...document.querySelectorAll(".code-tab")];
+
+function selectTab(tab) {
+  codeTabs.forEach((item) => {
+    const active = item === tab;
+    item.setAttribute("aria-selected", String(active));
+    item.tabIndex = active ? 0 : -1;
+    document.getElementById(item.getAttribute("aria-controls")).hidden = !active;
+  });
+}
+
+codeTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectTab(tab));
+  // Setas do teclado trocam de aba
+  tab.addEventListener("keydown", (event) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    const next = codeTabs[(index + step + codeTabs.length) % codeTabs.length];
+    selectTab(next);
+    next.focus();
+  });
+});
 
 document.querySelector("#year").textContent = new Date().getFullYear();
