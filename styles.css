@@ -1467,7 +1467,8 @@ summary:hover {
 /* ---------- Rastro do cursor ---------- */
 .trail-layer {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   z-index: 45;
   pointer-events: none;
   visibility: hidden;
@@ -1970,4 +1971,10 @@ summary:hover {
   .site-header {
     position: static;
   }
+}
+
+/* Pausa animações infinitas fora da tela */
+.marquee.is-offscreen .marquee-track,
+.status-dot.is-offscreen::after {
+  animation-play-state: paused;
 }

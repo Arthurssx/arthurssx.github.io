@@ -239,6 +239,7 @@ if (finePointer.matches && motionAllowed) {
 
 /* ---------- Rastro do cursor: inverte as cores por onde passa ---------- */
 if (finePointer.matches && motionAllowed) {
+  const hero = document.querySelector(".hero");
   const layer = document.createElement("div");
   layer.className = "trail-layer";
   layer.setAttribute("aria-hidden", "true");
@@ -329,9 +330,10 @@ if (finePointer.matches && motionAllowed) {
     const maxRadius = Math.min(58, Math.max(32, window.innerWidth * 0.034));
 
     if (pointer && head) {
-      // Ponta segue o mouse com atraso (efeito elástico)
-      const moveX = (pointer.x - head.x) * 0.22;
-      const moveY = (pointer.y - head.y) * 0.22;
+      // Ponta segue o mouse com leve atraso, igual em qualquer taxa de quadros
+      const follow = 1 - Math.pow(1 - 0.35, dt / 16.7);
+      const moveX = (pointer.x - head.x) * follow;
+      const moveY = (pointer.y - head.y) * follow;
       head.x += moveX;
       head.y += moveY;
       // Grossura pela velocidade: devagar = fino, rápido = grosso
@@ -344,18 +346,38 @@ if (finePointer.matches && motionAllowed) {
     }
     while (points.length && now - points[0].t > TRAIL_LIFE) points.shift();
 
-    // A camada começa abaixo do cabeçalho, então o rastro não passa por ele
-    const top = Math.max(0, header.getBoundingClientRect().bottom);
-    layer.style.top = `${top}px`;
-
     // Afina com o tempo; trechos parados viram partes separadas
     const runs = [[]];
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
     points.forEach((p) => {
       const r = p.r * Math.pow(Math.max(0, 1 - (now - p.t) / TRAIL_LIFE), 0.75);
-      if (r > 0.4) runs[runs.length - 1].push({ x: p.x, y: p.y - top, r });
-      else if (runs[runs.length - 1].length) runs.push([]);
+      if (r > 0.4) {
+        runs[runs.length - 1].push({ x: p.x, y: p.y, r });
+        minX = Math.min(minX, p.x - r);
+        minY = Math.min(minY, p.y - r);
+        maxX = Math.max(maxX, p.x + r);
+        maxY = Math.max(maxY, p.y + r);
+      } else if (runs[runs.length - 1].length) runs.push([]);
     });
-    const path = runs.filter((run) => run.length).map(trailPath).join("");
+
+    // Camada do tamanho do rastro, abaixo do cabeçalho e do topo (onde ela não aparece)
+    const coverBottom = Math.max(header.getBoundingClientRect().bottom, hero ? hero.getBoundingClientRect().bottom : 0, 0);
+    const left = Math.max(0, Math.floor(minX) - 2);
+    const top = Math.max(coverBottom, Math.floor(minY) - 2);
+    const width = Math.min(window.innerWidth, Math.ceil(maxX) + 2) - left;
+    const height = Math.min(window.innerHeight, Math.ceil(maxY) + 2) - top;
+    const visible = width > 0 && height > 0;
+    if (visible) layer.style.cssText = `left:${left}px;top:${top}px;width:${width}px;height:${height}px`;
+
+    const path = visible
+      ? runs
+          .filter((run) => run.length)
+          .map((run) => trailPath(run.map((p) => ({ x: p.x - left, y: p.y - top, r: p.r }))))
+          .join("")
+      : "";
 
     // Filtro só fica ativo enquanto há rastro
     layer.classList.toggle("is-active", Boolean(path));
@@ -413,3 +435,9 @@ codeTabs.forEach((tab, index) => {
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+/* ---------- Animações infinitas só rodam visíveis na tela ---------- */
+const loopObserver = new IntersectionObserver((entries) =>
+  entries.forEach((entry) => entry.target.classList.toggle("is-offscreen", !entry.isIntersecting)),
+);
+document.querySelectorAll(".marquee, .status-dot").forEach((element) => loopObserver.observe(element));
